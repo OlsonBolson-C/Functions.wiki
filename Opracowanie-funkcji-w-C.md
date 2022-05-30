@@ -19,7 +19,7 @@ void myFunction()
 }
 ```
 
-#### Wyjaśnienie przykładu
+**Wyjaśnienie przykładu**
 - `myFunction()` to nazwa funkcji
 - `void` oznacza, że ​​funkcja nie zwraca wartości
 - wewnątrz funkcji, jest kod, który definiuje, co funkcja powinna zrobić
