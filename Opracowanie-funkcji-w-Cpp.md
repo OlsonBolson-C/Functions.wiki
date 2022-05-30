@@ -43,6 +43,10 @@ int main()
   return 0;
 }
 ```
+**Wyświetli się:**
+```cmd
+Zostałem wykonany!
+```
 Funkcję można wywoływać wielokrotnie:
 ```cpp
 void myFunction() 
@@ -56,6 +60,12 @@ int main() {
   myFunction();
   return 0;
 }
+```
+**Wyświetli się:**
+```cmd
+Zostałem wykonany!
+Zostałem wykonany!
+Zostałem wykonany!
 ```
 
 ### §1.3 Deklaracja i definicja funkcji
@@ -102,5 +112,198 @@ void myFunction()
   cout << "Zostałem wykonany!";
 }
 ```
+
+## §2 Parametry funkcji
+### §2.1 Parametry i argumenty
+Informacje mogą być przekazywane do funkcji jako parametr. Parametry działają jako zmienne wewnątrz funkcji.
+
+Parametry są podane po nazwie funkcji, w nawiasach. Możesz dodać tyle parametrów, ile chcesz, po prostu oddziel je przecinkiem:
+```cpp
+void functionName(parametr1, parametr2, parametr3) 
+{
+  // kod, który ma się wykonać
+}
+```
+Poniższy przykład ma funkcję, która jako parametr przyjmuje `string` jako wywoływaną nazwę `fname`. Gdy funkcja jest wywoływana, przekazujemy imię, które jest używane wewnątrz funkcji do wypisania pełnego imienia i nazwiska:
+```cpp
+void myFunction(string fname) 
+{
+  cout << fname << " Kowalski\n";
+}
+
+int main() {
+  myFunction("Marek");
+  myFunction("Adam");
+  myFunction("Jan");
+  return 0;
+}
+```
+**Wyświetli się:**
+```cmd
+Marek Kowalski
+Adam Kowalski
+Jan Kowalski
+```
+Gdy **parametr** jest przekazywany do funkcji, nazywa się go **argumentem**. Tak więc z powyższego przykładu: `fname` jest parametrem, a `Marek`, `Adam` i `Jan` są argumentami.
+
+### §2.2 Domyślny parametr
+Możesz także użyć domyślnej wartości parametru, używając znaku równości (`=`).
+
+Jeśli wywołamy funkcję bez argumentu, użyje ona wartości domyślnej ("Norwegia"):
+```cpp
+void myFunction(string country = "Norwegia") 
+{
+  cout << country << "\n";
+}
+
+int main() 
+{
+  myFunction("Szwecja");
+  myFunction("Indie");
+  myFunction();
+  myFunction("Stany Zjednoczone");
+  return 0;
+}
+```
+**Wyświetli się:**
+```cmd
+Szwecja
+Indie
+Norwegia
+Stany Zjednoczone
+```
+Parametr o wartości domyślnej jest często nazywany "parametrem opcjonalnym". Z powyższego przykładu `country` jest parametrem opcjonalnym i `Norwegia` jest wartością domyślną.
+
+### §2.3 Wiele parametrów
+Wewnątrz funkcji możesz dodać tyle parametrów, ile chcesz:
+```cpp
+void myFunction(string fname, int age) 
+{
+  cout << fname << " Kowalski, " << age << " lat. \n";
+}
+
+int main() {
+  myFunction("Marek", 5);
+  myFunction("Adam", 17);
+  myFunction("Jan", 42);
+  return 0;
+}
+```
+**Wyświetli się:**
+```cmd
+Marek Kowalski, 5 lat.
+Adam Kowalski, 17 lat.
+Jan Kowalski, 40 lat.
+```
+Należy zauważyć, że podczas pracy z wieloma parametrami wywołanie funkcji musi mieć taką samą liczbę argumentów, jak w przypadku parametrów, a argumenty muszą być przekazywane w tej samej kolejności.
+
+### §2.4 Zwracane wartości
+`void` użyte w poprzednich przykładach wskazuje, że funkcja nie powinna zwracać wartości. Jeśli chcesz, aby funkcja zwracała wartość, możesz użyć typu danych (takiego jak `int`, `string` itp.) zamiast `void`, i użyć `return` wewnątrz funkcji:
+```cpp
+int myFunction(int x) 
+{
+  return 5 + x;
+}
+
+int main() 
+{
+  cout << myFunction(3);
+  return 0;
+}
+```
+**Wyświetli się:**
+```cmd
+8
+```
+Ten przykład zwraca sumę funkcji z **dwoma parametrami**:
+```cpp
+int myFunction(int x, int y) 
+{
+  return x + y;
+}
+
+int main() 
+{
+  cout << myFunction(5, 3);
+  return 0;
+}
+```
+**Wyświetli się:**
+```cmd
+8
+```
+Możesz także przechowywać wynik w zmiennej:
+```cpp
+int myFunction(int x, int y) 
+{
+  return x + y;
+}
+
+int main() 
+{
+  int z = myFunction(5, 3);
+  cout << z;
+  return 0;
+}
+```
+**Wyświetli się:**
+```cmd
+8
+```
+
+### §2.5 Przekazywanie przez odniesienie
+W przykładach z poprzedniej strony użyliśmy normalnych zmiennych podczas przekazywania parametrów do funkcji. Możesz również przekazać odwołanie do funkcji. Może to być przydatne, gdy musisz zmienić wartość argumentów:
+```cpp
+void swapNums(int &x, int &y) 
+{
+  int z = x;
+  x = y;
+  y = z;
+}
+
+int main() 
+{
+  int firstNum = 10;
+  int secondNum = 20;
+
+  cout << "Przed zmianą: " << "\n";
+  cout << firstNum << secondNum << "\n";
+
+  // wywyłaj funckję, które zmieni wartości firstNum (pierwszej liczby) oraz secondNum (drugiej liczby)
+  swapNums(firstNum, secondNum);
+
+  cout << "Po zmianie: " << "\n";
+  cout << firstNum << secondNum << "\n";
+
+  return 0;
+}
+```
+
+### §2.5 Przekazywanie tablic do funkcji
+Możesz także przekazać tablice do funkcji:
+```cpp
+void myFunction(int myNumbers[5]) 
+{
+  for (int i = 0; i < 5; i++) 
+  {
+    cout << myNumbers[i] << "\n";
+  }
+}
+
+int main() 
+{
+  int myNumbers[5] = {10, 20, 30, 40, 50};
+  myFunction(myNumbers);
+  return 0;
+}
+```
+**Wyjaśnienie przykłady:**
+Funkcja (`myFunction`) przyjmuje tablicę jako parametr (`int myNumbers[5]`) i przechodzi przez elementy tablicy za pomocą pętli `for`.
+
+Gdy funkcja jest wywoływana w środku `main()`, przekazujemy tablicę `myNumbers`, która wyprowadza elementy tablicy.
+
+Zauważ, że kiedy wywołujesz funkcję, wystarczy użyć nazwy tablicy podczas przekazywania jej jako argumentu `myFunction(myNumbers)`. Jednak pełna deklaracja tablicy jest potrzebna w parametrze funkcji (`int myNumbers[5]`).
+
+
 ***
 *Będzie kontynuacja.*
