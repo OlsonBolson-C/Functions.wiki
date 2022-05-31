@@ -304,6 +304,94 @@ Gdy funkcja jest wywoływana w środku `main()`, przekazujemy tablicę `myNumber
 
 Zauważ, że kiedy wywołujesz funkcję, wystarczy użyć nazwy tablicy podczas przekazywania jej jako argumentu `myFunction(myNumbers)`. Jednak pełna deklaracja tablicy jest potrzebna w parametrze funkcji (`int myNumbers[5]`).
 
+## §3 Przeciążenie funkcji
+Dzięki przeciążaniu funkcji wiele funkcji może mieć tę samą nazwę z różnymi parametrami:
+```cpp
+int myFunction(int x)
+float myFunction(float x)
+double myFunction(double x, double y)
+```
 
-***
-*Będzie kontynuacja.*
+Rozważmy następujący przykład, który ma dwie funkcje, które dodają liczby różnego typu:
+```cpp
+int plusFuncInt(int x, int y) 
+{
+  return x + y;
+}
+
+double plusFuncDouble(double x, double y) 
+{
+  return x + y;
+}
+
+int main() 
+{
+  int myNum1 = plusFuncInt(8, 5);
+  double myNum2 = plusFuncDouble(4.3, 6.26);
+  cout << "Int: " << myNum1 << "\n";
+  cout << "Double: " << myNum2;
+  return 0;
+}
+```
+Zamiast definiować dwie funkcje, które powinny robić to samo, lepiej przeciążyć jedną.
+
+W poniższym przykładzie przeciążamy funkcję `plusFunc`, aby działała zarówno dla jak `int` i `double`:
+```cpp
+int plusFunc(int x, int y) 
+{
+  return x + y;
+}
+
+double plusFunc(double x, double y) 
+{
+  return x + y;
+}
+
+int main() 
+{
+  int myNum1 = plusFunc(8, 5);
+  double myNum2 = plusFunc(4.3, 6.26);
+  cout << "Int: " << myNum1 << "\n";
+  cout << "Double: " << myNum2;
+  return 0;
+}
+```
+**Uwaga**: Wiele funkcji może mieć tę samą nazwę, o ile liczba i/lub typ parametrów są różne.
+
+## §4 Rekurencja
+Rekurencja to technika wykonywania samego wywołania funkcji. Ta technika umożliwia rozbicie skomplikowanych problemów na proste, które są łatwiejsze do rozwiązania.
+
+Rekurencja może być nieco trudna do zrozumienia. Najlepszym sposobem, aby dowiedzieć się, jak to działa, jest eksperymentowanie z nią.
+
+**Przykład rekurencji**
+Pomnożenie dwóch liczb razem jest łatwe, ale pomnożenie zakresu liczb (np. obliczenie silni) jest bardziej skomplikowane. W poniższym przykładzie rekurencja służy do obliczenia silni:
+```cpp
+int factorial(int x)
+{
+  if (x > 0)
+  {
+    return x * factorial(x - 1);
+  }
+  else
+  {
+    return 1;
+  }
+}
+
+int main() 
+{
+  int z = 5, x = 5, result = factorial(z);
+  cout << result;
+  return 0;
+}
+```
+**Wyjaśnienie przykładu**
+Gdy funkcja `factorial()` jest wywoływana, mnoży ona parametr `x` przez `x-1` `x` razy i zwraca wynik. Gdy `x` staje się 0, funkcja po prostu zwraca 0. Podczas działania program wykonuje następujące kroki:
+```md
+5 * factorial(4)
+5 * (4 * factorial(3))
+5 * (4 * (3 * factorial(2)))
+5 * (4 * (3 * (2 * factorial(1))))
+5 * (4 * (3 * (2 * (1 * factorial(0)))))
+5 * 4 * 3 * 2 * 1
+```
