@@ -395,3 +395,6 @@ Gdy funkcja `factorial()` jest wywoływana, mnoży ona parametr `x` przez `x-1` 
 5 * (4 * (3 * (2 * (1 * factorial(0)))))
 5 * 4 * 3 * 2 * 1
 ```
+
+***
+źródło: [W3schools - C++](https://www.w3schools.com/cpp)
